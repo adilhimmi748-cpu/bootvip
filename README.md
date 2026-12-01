@@ -1,14 +1,19 @@
-# BootVIP Vision
+# BootVIP Vision — Shizuku Next connection update
 
-Android screen-capture + TensorFlow Lite inference demo for the supplied YOLOv8 model.
+This update adds a real Shizuku API integration:
+- ShizukuProvider registered in the manifest.
+- Shizuku Next Binder received/dead listeners.
+- Live Binder check with `pingBinder()`.
+- Permission state check and request callback.
+- Status refresh when the Binder reconnects.
 
-- Android min SDK 26
-- TFLite input expected: FLOAT32 NCHW `[1,3,320,320]`
-- TFLite output expected: `[1,6,2100]` with two class scores
-- Screen capture requires explicit Android MediaProjection consent each session.
-- Detection only: no tap injection, no control of other apps, and no automated aiming.
-- Detection count is written to Android logcat with tag `BootVIP`.
-- The model metadata lists two classes: `Enemy_head` and `Player head`.
+Dependency: Shizuku API/provider 13.1.5. Shizuku Next must expose the compatible Shizuku API.
+The permission is granted/revoked by Shizuku Next; this app cannot force an "always allow" choice.
+If the manager offers a persistent/always authorization option, choose it in that manager's prompt.
 
-## Build
-Push to `main`; GitHub Actions builds `app-debug.apk` and publishes it as artifact `BootVIP-debug-apk`.
+The existing YOLO capture pipeline remains detection-only. This build does not inject taps or
+automated target-following swipes into other apps/games. For a game you own, implement an
+in-process input/gameplay bridge inside that game rather than global touch injection.
+
+Build:
+`gradle --no-daemon :app:assembleDebug`
